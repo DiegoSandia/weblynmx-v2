@@ -51,10 +51,17 @@ export const CONTACT = {
  * de ninguna herramienta externa. Es el mismo seguimiento que le vendemos al
  * cliente, aplicado a nuestro propio embudo.
  */
-export type CtaOrigin = "nav" | "hero" | "cierre" | "barra-movil" | "footer";
+export type CtaOrigin =
+  | "nav"
+  | "menu"
+  | "hero"
+  | "cierre"
+  | "barra-movil"
+  | "footer";
 
 const ORIGIN_MESSAGE: Record<CtaOrigin, string> = {
   nav: `Hola ${BRAND.name}, quiero platicar sobre mi negocio.`,
+  menu: `Hola ${BRAND.name}, los encontré desde el menú de su sitio y quiero platicar sobre mi negocio.`,
   hero: `Hola ${BRAND.name}, vi su sitio y quiero platicar sobre mi negocio.`,
   cierre: `Hola ${BRAND.name}, terminé de leer su sitio y quiero platicar sobre mi negocio.`,
   "barra-movil": `Hola ${BRAND.name}, les escribo desde su sitio para platicar sobre mi negocio.`,
@@ -72,7 +79,10 @@ export function whatsappUrl(origin: CtaOrigin) {
 export const CTA_LABEL = "Escríbenos por WhatsApp";
 
 /** Anclas de navegación. */
+// Mismo orden que las secciones de la página. El menú de celular las numera,
+// así que si aquí no coinciden con la página, la numeración miente.
 export const NAV_LINKS = [
+  { href: "#para-quien", label: "Para quién es" },
   { href: "#que-hacemos", label: "Qué hacemos" },
   { href: "#por-que-nosotros", label: "Por qué nosotros" },
   { href: "#como-trabajamos", label: "Cómo trabajamos" },

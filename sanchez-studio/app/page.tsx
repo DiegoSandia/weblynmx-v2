@@ -57,10 +57,18 @@ export default function Page() {
   let n = 0;
   const num = () => String(++n).padStart(2, "0");
 
+  /*
+    "Para quién es esto" va primero, pegada al hero.
+
+    El titular plantea un problema de operación ("coordinas a tres proveedores")
+    pero no dice de quién. Un dueño de restaurante tardaba cuatro secciones en
+    saber que el sitio le hablaba a él. Calificar al lector antes de venderle
+    nada es más importante que el catálogo de servicios.
+  */
+  const iParaQuien = num();
   const iServicios = num();
   const iPorQue = num();
   const iCasos = hayCasos ? num() : "";
-  const iParaQuien = num();
   const iComo = num();
   const iEquipo = hayEquipo ? num() : "";
   const iPreguntas = hayPreguntas ? num() : "";
@@ -76,11 +84,12 @@ export default function Page() {
       <main>
         <Hero />
         <HeroBand />
+        {/* Primero a quién le hablamos; recién después, qué vendemos. */}
+        <Audience index={iParaQuien} />
         <Services index={iServicios} />
         <WhyUs index={iPorQue} />
         {/* La prueba va pegada al argumento: primero por qué, luego la evidencia. */}
         <Casos index={iCasos} />
-        <Audience index={iParaQuien} />
         <Process index={iComo} />
         <Equipo index={iEquipo} />
         {/* Las objeciones, justo antes del cierre. */}

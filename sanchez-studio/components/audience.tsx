@@ -10,7 +10,7 @@ const PARALLAX = [7, 12, 9, 14];
 
 export function Audience({ index }: { index: string }) {
   return (
-    <section id="para-quien" className="scroll-mt-24 py-24 sm:py-32">
+    <section id="para-quien" className="scroll-mt-24 border-t border-line py-24 sm:py-32">
       <div className="shell">
         <SectionHeading index={index} title="Para quién es esto" />
 

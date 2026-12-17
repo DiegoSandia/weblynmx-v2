@@ -89,14 +89,25 @@ export function Hero() {
           className="mt-14 h-px w-full bg-line origin-left"
         />
 
+        {/*
+          En celular el orden es el del argumento: primero la marca que muestra
+          la convergencia, luego la frase que la reclama, luego el botón. Antes
+          la lista de proveedores caía DESPUÉS del botón, o sea, después de la
+          pregunta — y ahí ya no explicaba nada, solo alargaba.
+        */}
         <div className="grid gap-12 pb-24 pt-10 sm:pb-32 lg:grid-cols-12 lg:gap-16 lg:pb-40">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 1, ease: EASE }}
-            className="lg:col-span-5"
+            className="order-2 lg:order-1 lg:col-span-5"
           >
-            <p className="max-w-prose text-lede text-ink-soft">
+            {/*
+              Es la respuesta al titular: la tesis entera del estudio en una
+              línea. Va en display, no en cuerpo — antes era lo más chico de
+              la pantalla y se leía como pie de foto.
+            */}
+            <p className="max-w-[22ch] font-display text-[clamp(1.65rem,5.2vw,2.1rem)] leading-[1.15] tracking-[-0.02em] text-ink">
               Nosotros somos ese equipo, pero es uno solo.
             </p>
             <div className="mt-9">
@@ -110,7 +121,7 @@ export function Hero() {
             ) : null}
           </motion.div>
 
-          <div className="lg:col-span-7 lg:pt-2">
+          <div className="order-1 lg:order-2 lg:col-span-7 lg:pt-2">
             <ConvergenceMark />
           </div>
         </div>

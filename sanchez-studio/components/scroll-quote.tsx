@@ -46,7 +46,7 @@ export function ScrollQuote({
           <Word
             progress={scrollYProgress}
             start={i / words.length}
-            end={(i + 2) / words.length}
+            end={(i + 4) / words.length}
             className={item.className}
             reduce={Boolean(reduce)}
           >
@@ -73,7 +73,14 @@ function Word({
   reduce: boolean;
   children: React.ReactNode;
 }) {
-  const opacity = useTransform(progress, [start, end], [0.16, 1]);
+  /*
+    El piso NO puede ser casi cero. Sobre fondo tinta, una palabra al 16% es
+    invisible: en celular, donde se hace scroll rápido, el argumento central
+    del estudio se leía a pedazos o no se leía. Al 38% la palabra apagada
+    sigue siendo legible y el efecto se nota igual — lo que se ilumina es el
+    énfasis, no la existencia del texto.
+  */
+  const opacity = useTransform(progress, [start, end], [0.38, 1]);
 
   return (
     <motion.span

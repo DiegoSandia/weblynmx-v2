@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { BRAND, NAV_LINKS } from "@/lib/site";
 import { WhatsAppCta } from "./whatsapp-cta";
 import { ScrollProgress } from "./scroll-progress";
+import { MobileMenu } from "./mobile-menu";
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -38,7 +39,8 @@ export function SiteNav() {
           </span>
         </a>
 
-        <div className="hidden items-center gap-9 md:flex">
+        {/* Los enlaces en línea solo caben de lg en adelante; abajo va el menú. */}
+        <div className="hidden items-center gap-9 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -52,7 +54,20 @@ export function SiteNav() {
           ))}
         </div>
 
-        <WhatsAppCta origin="nav" label="WhatsApp" variant="outline" className="shrink-0" />
+        {/*
+          Abajo de sm el botón y el menú no caben juntos en 375px. Ahí se queda
+          solo el menú: el CTA del hero está a la vista, la barra fija aparece
+          en cuanto se hace scroll, y el panel del menú trae el suyo.
+        */}
+        <div className="flex shrink-0 items-center gap-2.5">
+          <WhatsAppCta
+            origin="nav"
+            label="WhatsApp"
+            variant="outline"
+            className="hidden sm:inline-flex"
+          />
+          <MobileMenu />
+        </div>
       </nav>
 
       {/* Progreso de lectura: una línea de acento que avanza con el scroll. */}

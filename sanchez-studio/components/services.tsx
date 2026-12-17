@@ -1,5 +1,5 @@
 import { MEDIA } from "@/lib/media";
-import { Reveal, Stagger, StaggerItem } from "./motion/reveal";
+import { Reveal } from "./motion/reveal";
 import { SectionHeading } from "./section-heading";
 import { MediaFrame } from "./media-frame";
 import { PinnedGallery, type ItemGaleria } from "./pinned-gallery";
@@ -47,24 +47,52 @@ export function Services({ index }: { index: string }) {
       </div>
 
       {/*
-        Hasta md: carrusel con snap en celular, retícula en tablet. Aquí sí van
-        sin texto, porque la lista completa está justo debajo, a la vista.
+        Hasta md: carrusel con snap en celular, retícula en tablet.
+
+        Cada tarjeta lleva su título y su línea, igual que en la galería anclada
+        de desktop. Antes iban mudas y la lista completa se repetía abajo: el
+        visitante deslizaba cinco imágenes abstractas que no explicaban nada y
+        recién después leía qué eran. Con el texto en la tarjeta, la lista de
+        abajo sobra — y la sección se acorta casi a la mitad.
       */}
       <Reveal delay={0.08} className="lg:hidden">
         <div className="mt-14 flex snap-row gap-4 overflow-x-auto px-6 pb-2 sm:mx-auto sm:grid sm:max-w-shell sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-8">
-          {MEDIA.servicios.map((media, i) => (
-            <div
-              key={media.id}
+          {GALERIA.map((item, i) => (
+            <figure
+              key={item.media.id}
               className={`snap-item w-[68vw] shrink-0 sm:w-auto ${OFFSET[i]}`}
             >
               <MediaFrame
-                media={media}
+                media={item.media}
                 parallax={PARALLAX[i]}
                 sizes="(max-width: 640px) 68vw, 30vw"
               />
-            </div>
+
+              <figcaption className="mt-4">
+                <span className="text-[0.72rem] tabular-nums tracking-[0.2em] text-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-2 text-[1.05rem] font-medium leading-snug tracking-[-0.02em]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-[0.9rem] leading-relaxed text-muted">
+                  {item.detail}
+                </p>
+              </figcaption>
+            </figure>
           ))}
         </div>
+      </Reveal>
+
+      {/*
+        Señal de que hay más de lado. Sin esto, en celular se ve una tarjeta y
+        media y nada dice que falten tres servicios.
+      */}
+      <Reveal delay={0.12} className="sm:hidden">
+        <p className="shell mt-5 flex items-center gap-2.5 text-[0.8rem] tracking-[0.02em] text-muted">
+          <span aria-hidden="true" className="h-px w-6 bg-line" />
+          Desliza para ver los {GALERIA.length} servicios
+        </p>
       </Reveal>
 
       {/*
@@ -73,26 +101,6 @@ export function Services({ index }: { index: string }) {
         así que la lista de abajo no se repite — se oculta.
       */}
       <PinnedGallery items={GALERIA} eyebrow={index} title="Qué hacemos" />
-
-      <div className="shell lg:hidden">
-        <Stagger as="ul" className="mt-16 border-t border-line">
-          {SERVICES.map((service, i) => (
-            <StaggerItem as="li" key={service.title} className="group border-b border-line">
-              <div className="grid gap-2 py-6 transition-all duration-500 ease-editorial group-hover:pl-2 sm:py-8">
-                <span className="text-[0.75rem] tabular-nums tracking-[0.2em] text-muted transition-colors duration-300 group-hover:text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-[1.25rem] font-medium leading-tight tracking-[-0.02em] sm:text-[1.45rem]">
-                  {service.title}
-                </h3>
-                <p className="max-w-prose text-[0.97rem] leading-relaxed text-muted">
-                  {service.detail}
-                </p>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
     </section>
   );
 }
